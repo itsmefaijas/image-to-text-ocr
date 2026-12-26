@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image to Text (OCR) — English, Arabic, Malayalam and more</title>
+<meta name="description" content="Copy text from photos, screenshots, receipts and business cards. Free OCR in your browser for English, Arabic, Malayalam, Hindi, Tamil, Urdu and more. Your image is not uploaded.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Image to Text</h1><p>Copy text from photos, screenshots and receipts</p></header>
+<main>
+<section class="card">
+  <label class="drop" id="drop">Choose, drop or paste (Ctrl+V) an image<input id="file" type="file" accept="image/*" hidden></label>
+  <canvas id="view" width="10" height="10" hidden aria-label="Image to read"></canvas>
+  <h2>Languages in the image</h2>
+  <div class="langs" id="langs"></div>
+  <div class="row">
+    <label class="field"><span><input id="gray" type="checkbox" checked> Clean up (grayscale, upscale small text)</span></label>
+    <label class="field"><span><input id="bw" type="checkbox"> Black and white (faded receipts)</span></label>
+    <label class="field"><span><input id="inv" type="checkbox"> Dark mode screenshot (invert)</span></label>
+  </div>
+  <div class="row"><button class="primary" id="go" type="button" disabled>Read text</button><span class="note" id="msg"></span></div>
+  <progress id="prog" max="1" value="0" hidden></progress>
+  <p class="note">The OCR engine and language files (a few MB each) download from a public CDN the first time, then your browser caches them. The image itself stays on your device.</p>
+</section>
+<section class="card" id="result" hidden>
+  <h2>Text</h2>
+  <textarea id="out" spellcheck="false"></textarea>
+  <div class="row"><button id="copy" type="button">Copy</button><button id="dl" type="button">Download .txt</button><label class="field"><span><input id="join" type="checkbox"> Join lines into paragraphs</span></label><span class="note" id="stats"></span></div>
+  <div id="found"></div>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/image-to-text-ocr">Source on GitHub</a> · MIT · OCR by <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a> (Apache-2.0)</footer>
+<script src="text.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script>
+<script src="app.js" defer></script>
+</body></html>

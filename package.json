@@ -1,0 +1,1 @@
+{ "name": "image-to-text-ocr", "version": "1.0.0", "private": true, "description": "Multilingual in-browser OCR with image clean-up and contact extraction", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
