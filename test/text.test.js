@@ -21,3 +21,31 @@ test('tidy, extract, direction', () => {
   assert.equal(O.isRtl('فاتورة ضريبية رقم 12'), true); assert.equal(O.isRtl('Invoice'), false);
   assert.deepEqual(O.stats('a b\nc'), { chars: 5, words: 3, lines: 2 });
 });
+
+test('crop box and digits', () => {
+  assert.deepEqual(O.cropBox(120, 80, 20, 10, 100, 100), { x: 20, y: 10, w: 80, h: 70 });
+  assert.equal(O.cropBox(5, 5, 9, 9, 100, 100), null);
+  assert.equal(O.latinDigits('المبلغ ١٢٫٥٠٠ ر.ع ۴۵'), 'المبلغ 12.500 ر.ع 45');
+});
+
+test('table to CSV', () => {
+  assert.equal(O.tableCsv('Item   Qty  Price\nKarak tea  2  0.400\nCake, slice\t1\t1.000'), 'Item,Qty,Price\nKarak tea,2,0.400\n"Cake, slice",1,1.000\n');
+});
+
+test('receipt facts', () => {
+  const r = O.receipt('LULU HYPERMARKET\nVATIN OM1100012345\n27/12/2026 18:42\nMilk 1L   0.650\nBread   0.300\nSub Total   0.905\nVAT 5%   0.045\nTOTAL   0.950\nCash  1.000');
+  assert.equal(r.total, 0.95); assert.equal(r.totalFromLabel, true); assert.equal(r.vat, 0.045); assert.equal(r.date, '2026-12-27');
+  const n = O.receipt('Shop\nA 2.000\nB 13.500\n2027-01-05'); assert.equal(n.total, 13.5); assert.equal(n.totalFromLabel, false); assert.equal(n.date, '2027-01-05');
+  assert.equal(O.receipt('الإجمالي ١٫٢٥٠').total, 1.25);
+});
+
+test('business card to vCard', () => {
+  const c = O.toVCard('Faijas Thacharakkal\nFounder\nSample Trading LLC\n+968 9123 4567\nfaijas@example.com\nwww.example.com');
+  assert.equal(c.name, 'Faijas Thacharakkal'); assert.equal(c.org, 'Sample Trading LLC'); assert.equal(c.title, 'Founder');
+  assert.match(c.vcf, /^BEGIN:VCARD\r\nVERSION:3\.0\r\nFN:Faijas Thacharakkal\r\nN:Thacharakkal;Faijas;;;\r\n/);
+  assert.match(c.vcf, /TEL;TYPE=CELL:\+96891234567/); assert.match(c.vcf, /URL:https:\/\/www\.example\.com/);
+});
+
+test('unsure words', () => {
+  assert.deepEqual(O.unsure([{ text: 'Hello', confidence: 95 }, { text: 'Wor1d', confidence: 41.4 }, { text: '—', confidence: 10 }]), [{ text: 'Wor1d', confidence: 41 }]);
+});

@@ -99,3 +99,12 @@ canvas#view{max-width:100%;max-height:22rem;display:block;margin:.6rem auto;bord
 progress{width:100%}
 textarea#out{width:100%;min-height:14rem;font-size:1rem;line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:.3rem}.chips span{background:rgba(30,159,230,.15);border-radius:1rem;padding:.15rem .6rem;font-size:.85rem}
+
+/* v3 features */
+.thumbs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}.th{border:2px solid var(--line);border-radius:8px;padding:0;background:none;cursor:pointer;overflow:hidden;width:64px;height:64px}.th img{width:100%;height:100%;object-fit:cover;display:block}.th.on{border-color:var(--blue)}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.6rem 0}.tools button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:var(--r-sm);padding:.45rem .8rem;cursor:pointer;font:inherit}
+.stage{position:relative}.stage canvas{touch-action:none;cursor:crosshair}
+.sel{position:absolute;border:2px solid var(--blue);background:color-mix(in srgb,var(--blue) 14%,transparent);pointer-events:none;border-radius:3px}
+.warn{color:#b45309}
+.hist{list-style:none;padding:0;margin:0}.hist li{padding:.45rem 0;border-bottom:1px solid var(--line)}.hist small{color:var(--muted)}
+.link{background:none;border:0;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
