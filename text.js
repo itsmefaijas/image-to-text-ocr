@@ -37,7 +37,7 @@
     var noMail = t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, ' ');
     var urls = uniq((noMail.match(/\b(?:https?:\/\/|www\.)[^\s,;]+|\b[a-z0-9-]+\.(?:com|net|org|om|ae|in|sa|qa|io|co)(?:\/[^\s,;]*)?\b/gi) || []).map(function (u) { return u.replace(/[).]+$/, ''); }));
     var phones = uniq((t.match(/(?:\+|00)?\d[\d\s().-]{6,}\d/g) || []).map(function (p) { return p.replace(/[\s().-]/g, '').replace(/^00/, '+'); }).filter(function (p) { var d = p.replace(/\D/g, ''); return d.length >= 7 && d.length <= 15; }));
-    var amounts = uniq(t.match(/(?:OMR|AED|SAR|QAR|BHD|KWD|INR|USD|Rs\.?|₹|\$|RO)\s?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s?(?:OMR|AED|SAR|QAR|BHD|KWD|INR|USD|RO)\b/g) || []);
+    var amounts = uniq(t.match(/(?:RO|OMR|AED|SAR|QAR|BHD|KWD|USD|\$)\s?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s?(?:RO|OMR|AED|SAR|QAR|BHD|KWD|USD)\b/g) || []);
     return { emails: emails, phones: phones, urls: urls, amounts: amounts };
   }
   function isRtl(text) { var t = String(text || ''); return (t.match(/[\u0600-\u06FF]/g) || []).length > (t.match(/[A-Za-z\u0D00-\u0D7F\u0900-\u097F]/g) || []).length; }

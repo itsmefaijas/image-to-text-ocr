@@ -18,6 +18,7 @@ test('tidy, extract, direction', () => {
   const e = O.extract(card);
   assert.deepEqual(e.emails, ['faijas@example.com']); assert.deepEqual(e.urls, ['www.example.com']);
   assert.deepEqual(e.phones, ['+96891234567', '+97141234567']); assert.deepEqual(e.amounts, ['OMR 12.500']);
+  assert.deepEqual(O.extract('Paid RO 5.250 and 3.000 RO, not Rs 50 or ₹40').amounts, ['RO 5.250', '3.000 RO']);
   assert.equal(O.isRtl('فاتورة ضريبية رقم 12'), true); assert.equal(O.isRtl('Invoice'), false);
   assert.deepEqual(O.stats('a b\nc'), { chars: 5, words: 3, lines: 2 });
 });

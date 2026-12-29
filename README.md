@@ -10,7 +10,7 @@ Copy text out of photos, screenshots, receipts, ID-free documents and business c
 - Pick one or more languages; Arabic results switch to right-to-left
 - Clean-up options: grayscale and upscale small text, black and white for faded receipts (Otsu threshold), invert for dark-mode screenshots
 - Tidy output (joins words broken across lines), optional paragraph mode, copy or download as `.txt`
-- Finds emails, phone numbers, websites and amounts (OMR, AED, SAR, INR…) in the text
+- Finds emails, phone numbers, websites and amounts (RO or OMR, AED, SAR…) in the text
 - Read several images in one go, each under its own heading
 - Rotate sideways photos, and drag a box to read only part of an image
 - Business cards: save the name, company, title, phones, emails and website as a contact (`.vcf`)
