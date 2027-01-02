@@ -22,7 +22,7 @@ Copy text out of photos, screenshots, receipts, ID-free documents and business c
 
 ## Privacy
 
-The image is processed on your device. The OCR engine ([Tesseract.js](https://github.com/naptha/tesseract.js) 5.1.1, Apache-2.0) and the language files load from the jsDelivr CDN the first time and are cached by the browser.
+The image is processed on your device. The OCR engine ([Tesseract.js](https://github.com/naptha/tesseract.js) 7.0.0, Apache-2.0) and the language files load from the jsDelivr CDN the first time and are cached by the browser.
 
 ## Use the helpers
 
@@ -37,4 +37,4 @@ Open `index.html` (internet needed the first time for the OCR engine). Tests: `n
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe

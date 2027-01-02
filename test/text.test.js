@@ -50,3 +50,9 @@ test('business card to vCard', () => {
 test('unsure words', () => {
   assert.deepEqual(O.unsure([{ text: 'Hello', confidence: 95 }, { text: 'Wor1d', confidence: 41.4 }, { text: '—', confidence: 10 }]), [{ text: 'Wor1d', confidence: 41 }]);
 });
+test('words from v5 and v6+ results', () => {
+  const w = { text: 'Hi', confidence: 40 };
+  assert.deepEqual(O.wordsFrom({ words: [w] }), [w]);
+  assert.deepEqual(O.wordsFrom({ blocks: [{ paragraphs: [{ lines: [{ words: [w, w] }] }] }] }), [w, w]);
+  assert.deepEqual(O.wordsFrom({ blocks: null }), []); assert.deepEqual(O.wordsFrom(null), []);
+});

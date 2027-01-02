@@ -94,5 +94,13 @@
     var m = min == null ? 60 : min;
     return (words || []).filter(function (w) { return w && w.text && /[\p{L}\p{N}]/u.test(w.text) && w.confidence < m; }).map(function (w) { return { text: w.text, confidence: Math.round(w.confidence) }; });
   }
-  return { cropBox: cropBox, latinDigits: latinDigits, tableCsv: tableCsv, receipt: receipt, toVCard: toVCard, unsure: unsure, LANGS: LANGS, langString: langString, prep: prep, otsu: otsu, scaleFor: scaleFor, tidy: tidy, extract: extract, isRtl: isRtl, stats: stats };
+  /** Word list from a Tesseract.js result: data.words (v5) or the words inside data.blocks (v6+). */
+  function wordsFrom(data) {
+    if (!data) return [];
+    if (Array.isArray(data.words)) return data.words;
+    var out = [];
+    (data.blocks || []).forEach(function (b) { (b && b.paragraphs || []).forEach(function (p) { (p && p.lines || []).forEach(function (l) { (l && l.words || []).forEach(function (w) { out.push(w); }); }); }); });
+    return out;
+  }
+  return { wordsFrom: wordsFrom, cropBox: cropBox, latinDigits: latinDigits, tableCsv: tableCsv, receipt: receipt, toVCard: toVCard, unsure: unsure, LANGS: LANGS, langString: langString, prep: prep, otsu: otsu, scaleFor: scaleFor, tidy: tidy, extract: extract, isRtl: isRtl, stats: stats };
 });

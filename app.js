@@ -68,9 +68,9 @@
       worker = await window.Tesseract.createWorker(O.langString(chosen), 1, { logger: function (m) { if (typeof m.progress === 'number') $('prog').value = m.progress; if (m.status) msg(stage + m.status.replace(/^./, function (c) { return c.toUpperCase(); }) + '…'); } });
       for (var k = 0; k < which.length; k++) {
         if (which.length > 1) { pick(which[k]); stage = 'Image ' + (k + 1) + ' of ' + which.length + ': '; }
-        var r = await worker.recognize($('view'), box ? { rectangle: { left: box.x, top: box.y, width: box.w, height: box.h } } : {});
+        var r = await worker.recognize($('view'), box ? { rectangle: { left: box.x, top: box.y, width: box.w, height: box.h } } : {}, { text: true, blocks: true });
         parts.push(which.length > 1 ? '--- ' + name + ' ---\n' + (r.data.text || '') : (r.data.text || ''));
-        allWords = allWords.concat(r.data.words || []); confs.push(r.data.confidence || 0);
+        allWords = allWords.concat(O.wordsFrom(r.data)); confs.push(r.data.confidence || 0);
       }
       raw = parts.join('\n\n'); words = allWords; show();
       var avg = confs.reduce(function (a, b) { return a + b; }, 0) / (confs.length || 1);
